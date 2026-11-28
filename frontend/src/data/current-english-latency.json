@@ -1,0 +1,45 @@
+{
+  "model_version": "2f45a12a0c56ba7afe6f322c6d743511",
+  "scope": "Warm sequential local Windows CPU inference. Excludes network and cold start; not Render response time.",
+  "host": "Windows-11-10.0.26300-SP0",
+  "results": {
+    "hmeg": {
+      "average_inference_time": 78.87893040002382,
+      "p95_inference_time": 190.26196499762585,
+      "latency_sample_count": 500
+    },
+    "flat": {
+      "average_inference_time": 162.21879599989916,
+      "p95_inference_time": 351.41481499886135,
+      "latency_sample_count": 500
+    },
+    "word": {
+      "average_inference_time": 2.9380297998868627,
+      "p95_inference_time": 4.147320002084597,
+      "latency_sample_count": 500
+    },
+    "format": {
+      "average_inference_time": 10.232233399990946,
+      "p95_inference_time": 16.79821999641717,
+      "latency_sample_count": 500
+    },
+    "meaning": {
+      "average_inference_time": 88.52784099981363,
+      "p95_inference_time": 260.6826099952741,
+      "latency_sample_count": 500
+    },
+    "pattern": {
+      "average_inference_time": 3.3613816000288352,
+      "p95_inference_time": 5.412164998415391,
+      "latency_sample_count": 500
+    },
+    "instruction": {
+      "average_inference_time": 6.628615599925979,
+      "p95_inference_time": 8.974055000362567,
+      "latency_sample_count": 500
+    }
+  },
+  "experiment_id": "48e19826ce1e5710ffa512392c535123",
+  "measurement_date": "2026-11-28",
+  "sampling": "500 held-out test prompts, seed 42; one warm-up call per mode"
+}
