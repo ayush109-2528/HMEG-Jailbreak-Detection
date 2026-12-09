@@ -77,3 +77,7 @@ html[data-theme=light] .verdict.inconclusive{background:#fff3d6;color:#594313;bo
 .bar-picker-list > div { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .25rem 0; }
 .bar-picker-list label { overflow-wrap: anywhere; }
 .bar-picker-list input { width: auto; }
+
+.layout-tools { display: flex; justify-content: flex-end; align-items: center; gap: .5rem; margin-block: .25rem; }
+button.layout-icon { display: inline-flex; align-items: center; justify-content: center; min-width: 32px; min-height: 32px; padding: .35rem; }
+.ledger-action { text-align: right; position: sticky; right: 0; background: var(--panel); }
