@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { ResponsiveContainer, BarChart, Bar, CartesianGrid, XAxis, YAxis, Tooltip, PieChart, Pie, Cell, Legend, LineChart, Line } from 'recharts';
+import { selectedProfile } from '../api/client';
 import { Empty } from '../components/UI';
 const colors = ['#48d9c2', '#6687ee', '#d9ad61', '#ae8be8', '#61b8d8'];
-export function Bars({ data, field = 'value', horizontal = false }: { data: any[]; field?: string; horizontal?: boolean }) {
+export function Bars({ chartId, data, field = 'value', horizontal = false }: { chartId: string; data: any[]; field?: string; horizontal?: boolean }) {
   const counts = new Map<string, number>();
   const items = data.map((row, i) => {
     const name = String(row.name);
@@ -10,7 +11,20 @@ export function Bars({ data, field = 'value', horizontal = false }: { data: any[
     counts.set(name, occurrence);
     return {...row, id: JSON.stringify([name, occurrence]), label: occurrence === 1 ? name : `${name} (${occurrence})`, barColor: colors[i % colors.length]};
   });
-  const [selected, setSelected] = useState<string[] | null>(null);
+  const storageKey = 'hmeg-bars-v1:' + selectedProfile() + ':' + chartId;
+  const [selected, updateSelected] = useState<string[] | null>(() => {
+    try {
+      const saved: unknown = JSON.parse(localStorage.getItem(storageKey) ?? 'null');
+      return Array.isArray(saved) && saved.every(id => typeof id === 'string') ? saved : null;
+    } catch { return null; }
+  });
+  function setSelected(next: string[] | null) {
+    updateSelected(next);
+    try {
+      if (next === null) localStorage.removeItem(storageKey);
+      else localStorage.setItem(storageKey, JSON.stringify(next));
+    } catch { /* Keep the current selection when storage is unavailable. */ }
+  }
   const visible = items.filter(row => selected === null || selected.includes(row.id));
   if (!items.length) return <Empty/>;
   function toggle(id: string) {
