@@ -70,3 +70,10 @@ html[data-theme=light] .verdict.inconclusive{background:#fff3d6;color:#594313;bo
 
 .profile-selector{border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:24px;background:var(--panel)}
 .profile-selector label{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-weight:600}.profile-selector select{max-width:100%;min-width:260px}.profile-selector p{margin:12px 0 8px}.profile-selector small{display:block;line-height:1.5}
+
+.bar-picker { margin: .5rem 0 1rem; }
+.bar-picker summary { cursor: pointer; }
+.bar-picker-list { max-height: 16rem; overflow: auto; }
+.bar-picker-list > div { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .25rem 0; }
+.bar-picker-list label { overflow-wrap: anywhere; }
+.bar-picker-list input { width: auto; }
